@@ -187,6 +187,16 @@ export default function HomeClient() {
             <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
               Ora sto avviando questo mio nuovo servizio automatizzato per rendere l'utilizzo ancora più rapido e fruibile. Negli anni ho perfezionato le mie capacità di progettazione, riuscendo ad ottimizzare al massimo ogni singolo pezzo, e ho imparato a fare setting di fino sui software slicer, con la promessa di non smettere mai di sperimentare oltre.
             </p>
+            <h4 style={{ fontSize: "19px", margin: "28px 0 14px", fontFamily: "var(--font-display)", fontWeight: 400, lineHeight: 1.25 }}>Perché un preventivatore istantaneo.</h4>
+            <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
+              Il progetto nasce dalla volontà di ridurre i costi per te che ordini. Seguire le richieste, preventivare, progettare e impostare le macchine sono passaggi che richiedono tempo e risorse: per un oggetto semplice o quasi standard non aggiungono valore, fanno solo salire il prezzo.
+            </p>
+            <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
+              Il preventivatore istantaneo è la mia risposta a questo problema: tutta la fase che precede la produzione diventa automatica. Da un lato si può perdere un po' di rapporto umano, dall'altro si guadagnano efficacia, velocità e prezzi più competitivi.
+            </p>
+            <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
+              Il contatto diretto comunque non sparirà: se preferisci parlare con me, sarò sempre disponibile.
+            </p>
           </div>
           
           <div className="panel panel--raised bg-blueprint-grid" data-sr="right" style={{ padding: "40px", display: "flex", flexDirection: "column" as const, gap: "28px", background: "radial-gradient(ellipse at bottom right, rgba(0, 212, 216, 0.04), transparent 75%), var(--bg-glass)", border: "1px solid var(--border-2)", borderRadius: "8px", position: "relative", backdropFilter: "blur(12px)" }}>
@@ -194,7 +204,7 @@ export default function HomeClient() {
             
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px", flex: 1, alignContent: "stretch" }}>
               {LAB_CAPABILITIES.map((cap) => (
-                <div key={cap.title} style={{ padding: "20px 24px", background: "rgba(22, 29, 33, 0.4)", border: "1px solid var(--border-1)", borderRadius: "6px", display: "flex", flexDirection: "column" as const, gap: "12px", transition: "border-color 0.2s", justifyContent: "space-between", height: "100%" }} className="featured-model-row">
+                <div key={cap.title} style={{ padding: "20px 24px", background: "rgba(22, 29, 33, 0.4)", border: "1px solid var(--border-1)", borderRadius: "6px", display: "flex", flexDirection: "column" as const, gap: "12px", transition: "border-color 0.2s", justifyContent: "center", height: "100%" }} className="featured-model-row">
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                     <div style={{ width: "36px", height: "36px", borderRadius: "4px", background: "rgba(0, 212, 216, 0.05)", border: "1px solid rgba(0, 212, 216, 0.12)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                       {cap.svg}
