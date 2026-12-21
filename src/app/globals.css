@@ -2878,3 +2878,11 @@ button.nav-link { background: none; border: 0; cursor: pointer; }
 .soon-body p { color: var(--fg-2); font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
 .soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .soon-actions .btn-primary, .soon-actions .btn-ghost { width: auto; margin: 0; padding: 14px 22px; font-size: 12px; text-decoration: none; }
+
+/* Email in primo piano nell'apertura, Instagram secondario */
+.hero-contatti { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: -8px 0 22px; font-size: 17px; color: var(--fg-2); }
+.hero-contatti a { color: var(--fg-1); font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.hero-contatti span { font-size: 14px; color: var(--fg-3); }
+.hero-contatti span a { color: inherit; font-weight: 400; }
+.machinery-toggle { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 4px; background: none; border: 0; border-top: 1px solid var(--border-1); color: var(--accent); font-size: 11px; text-align: left; cursor: pointer; }
+.machinery-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
