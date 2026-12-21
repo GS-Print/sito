@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { LogoMark, Icon } from "@/components/GSUI";
 import { SiteNav } from "@/components/SiteNav";
 import { ScrollFX, CountUp } from "@/components/ScrollFX";
+import { AnniEsperienza } from "@/components/AnniEsperienza";
 import { PrestoDisponibile } from "@/components/PrestoDisponibile";
 import { loadFeed } from "@/lib/feed";
 import { MACHINES, NEWS, FEATURED_MODELS, MAKERWORLD_BADGES, LAB_CAPABILITIES, WORKFLOW_STEPS, type NewsItem } from "./_home-data";
@@ -170,13 +171,13 @@ export default function HomeClient() {
             <div className="section-mark"><span className="arr" /><span className="num">01</span><span>· Studio</span></div>
             <div className="head-left">
               <h2 className="h2-display">Tecnologia digitale,<br/>cura del dettaglio <em>italiano</em>.</h2>
-              <p className="h2-lede">Un solo fondatore, un lab compatto e attrezzato. Sette anni di stampa 3D quotidiana, oggi al servizio di prototipi tecnici e oggettistica su misura.</p>
+              <p className="h2-lede">Un solo fondatore, un lab compatto e attrezzato. <AnniEsperienza /> anni di stampa 3D quotidiana, oggi al servizio di prototipi tecnici e oggettistica su misura.</p>
             </div>
           </header>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "48px", alignItems: "stretch" }} data-sr-stagger="140">
           <div className="panel" data-sr="left" style={{ padding: "40px", borderRadius: "8px" }}>
             <div className="eyebrow" style={{ color: "var(--fg-3)", marginBottom: "12px" }}>— Fondatore · Gabriele</div>
-            <h3 style={{ fontSize: "24px", marginBottom: "20px", fontFamily: "var(--font-display)", fontWeight: 400 }}>Sette anni di filamento, layer ed errori istruttivi.</h3>
+            <h3 style={{ fontSize: "24px", marginBottom: "20px", fontFamily: "var(--font-display)", fontWeight: 400 }}><AnniEsperienza /> anni di filamento, layer ed errori istruttivi.</h3>
             <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
               GS Print nasce dalla mia idea di trasformare la mia passione per design, modellazione 3D e stampa 3D in un servizio professionale alla portata di tutti. Ho acquistato la mia prima stampante 3D nell'ormai lontano 2018: ci ho litigato e sbattuto la testa per molti anni per comprendere a fondo le dinamiche, le tolleranze ed i limiti fisici di questa tecnologia.
             </p>
