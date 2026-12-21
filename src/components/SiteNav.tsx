@@ -1,33 +1,28 @@
 import Link from "next/link";
 import { BASE } from "@/lib/base";
 
-/**
- * Navbar condivisa del sito pubblico (home + preventivatore).
- * `active` evidenzia la voce corrente; `showStatus` mostra il badge "Servizio attivo".
- */
-export function SiteNav({ active, showStatus = false, onQuote }: { active: "home" | "quote"; showStatus?: boolean; onQuote: () => void }) {
+type Pagina = "home" | "macchine" | "preventivatore";
+const VOCI: { id: Pagina; href: string; testo: string }[] = [
+  { id: "home", href: "/", testo: "Home" },
+  { id: "macchine", href: "/macchine/", testo: "Macchine" },
+  { id: "preventivatore", href: "/preventivatore/", testo: "Preventivatore" },
+];
+
+/** Barra sempre visibile: le tre pagine e il pulsante per la richiesta di preventivo. */
+export function SiteNav({ active }: { active: Pagina }) {
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label="Menu principale">
       <div className="nav-inner">
-        <Link href="/" className="brand" id="nav-brand-logo" aria-label="GS Print">
+        <Link href="/" className="brand" id="nav-brand-logo" aria-label="GS Print, home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${BASE}/assets/lockup-michroma-putty.png`}
-            alt="GS Print"
-            style={{ height: "64px", width: "auto", display: "block" }}
-          />
+          <img src={`${BASE}/assets/lockup-michroma-putty.png`} alt="GS Print" style={{ height: "64px", width: "auto", display: "block" }} />
         </Link>
         <div className="nav-links">
-          <Link className={`nav-link${active === "home" ? " active" : ""}`} href="/" id="link-nav-home">Home</Link>
-          <button type="button" className={`nav-link${active === "quote" ? " active" : ""}`} onClick={onQuote} id="link-nav-quote">Preventivo<span className="nav-link-ext"> istantaneo</span></button>
-          <Link className="nav-link" href="/#contatti" id="link-nav-contact">Contatti</Link>
+          {VOCI.map((v) => (
+            <Link key={v.id} href={v.href} className={`nav-link${v.id === active ? " active" : ""}`} aria-current={v.id === active ? "page" : undefined}>{v.testo}</Link>
+          ))}
         </div>
-        {showStatus && (
-          <div className="nav-status" id="nav-status-display">
-            <span className="dot" style={{ background: "var(--accent)", boxShadow: "0 0 12px var(--accent-glow)" }}></span>
-            Servizio attivo · risposta in tempo reale
-          </div>
-        )}
+        <Link href="/preventivatore/#richiesta" className="btn-primary nav-cta" id="nav-cta">Chiedi un preventivo</Link>
       </div>
     </nav>
   );

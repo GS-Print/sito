@@ -2867,22 +2867,78 @@ html, body { overflow-x: clip; }
   animation: slicer-indeterminate 1.15s var(--ease-glide) infinite;
 }
 
-/* Riquadro «Presto disponibile» del preventivatore */
-button.nav-link { background: none; border: 0; cursor: pointer; }
-.footer-v2 button.f-link { background: none; border: 0; padding-inline: 0; cursor: pointer; text-align: left; }
-.soon-dialog { margin: auto; padding: 0; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; background: var(--steel-800); color: var(--fg-1); border: 1px solid var(--border-2); border-radius: 8px; }
-.soon-dialog::backdrop { background: rgba(22, 29, 33, 0.78); }
-.soon-body { padding: clamp(26px, 6vw, 40px); }
-.soon-body h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 8vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 14px 0 20px; }
-.soon-body h2 em { color: var(--accent); font-weight: 300; }
-.soon-body p { color: var(--fg-2); font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
-.soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-.soon-actions .btn-primary, .soon-actions .btn-ghost { width: auto; margin: 0; padding: 14px 22px; font-size: 12px; text-decoration: none; }
-
-/* Email in primo piano nell'apertura, Instagram secondario */
-.hero-contatti { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: -8px 0 22px; font-size: 17px; color: var(--fg-2); }
-.hero-contatti a { color: var(--fg-1); font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
-.hero-contatti span { font-size: 14px; color: var(--fg-3); }
-.hero-contatti span a { color: inherit; font-weight: 400; }
 .machinery-toggle { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 4px; background: none; border: 0; border-top: 1px solid var(--border-1); color: var(--accent); font-size: 11px; text-align: left; cursor: pointer; }
 .machinery-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ── Pagine: home portfolio, macchine, preventivatore ── */
+html { scroll-padding-top: 116px; }
+.pagina { display: flex; flex-direction: column; gap: 100px; max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.pagina > * { min-width: 0; }
+.nav-inner { gap: 24px; }
+.nav-links { margin-left: auto; }
+.nav-link { padding: 12px 0; }
+.nav-cta, .hero-actions .btn-primary, .invito .btn-primary, .richiesta .btn-primary { width: auto; margin: 0; padding: 14px 22px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.hero-actions .btn-ghost, .richiesta .btn-ghost { padding: 14px 22px; font-size: 12px; text-decoration: none; }
+#home-grid-layout { padding-top: 64px; }
+.testa-pagina { padding-top: 72px; margin-bottom: -56px; max-width: 760px; }
+.testa-pagina h1 { font-size: clamp(40px, 7vw, 68px); }
+.testa-pagina p { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+
+.lavori-elenco { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; counter-reset: passo; }
+.lavori-elenco li { border-top: 1px solid var(--border-2); padding: 22px 0 34px; }
+.lavori-elenco h3, .lavori-foto h3, .due-colonne h3, .lavori-sotto { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.lavori-elenco p, .lavori-foto p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--fg-2); }
+.numerati li { counter-increment: passo; }
+.numerati h3::before { content: counter(passo) "."; margin-right: 10px; color: var(--fg-3); }
+.lavori-sotto { margin: 32px 0 20px; }
+.lavorazioni { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.lavori-foto { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 28px; }
+.lavori-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 16px; }
+.lavori-foto .mono { display: block; margin-top: 10px; font-size: 12px; color: var(--fg-3); }
+
+.invito h2 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+.invito h2 em, .testa-pagina h1 em { color: var(--accent); }
+.invito { text-align: center; border-top: 1px solid var(--border-2); padding-top: 72px; }
+.invito p { margin: 18px auto 28px; max-width: 36em; color: var(--fg-2); font-size: 17px; line-height: 1.6; }
+
+.richiesta { padding: clamp(22px, 5vw, 44px); border-radius: 8px; }
+.richiesta form { display: grid; gap: 26px; }
+.richiesta fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.richiesta legend, .richiesta .campo, .richiesta .scegli { font-size: 15px; font-weight: 600; color: var(--fg-1); }
+.scelte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
+.scelte label { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid var(--border-2); border-radius: 6px; font-size: 15px; font-weight: 400; cursor: pointer; }
+.scelte label:has(:checked) { border-color: var(--fg-1); background: rgba(234, 226, 213, 0.07); }
+.scelte input { color-scheme: dark; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.richiesta .campo { display: block; }
+.richiesta .campo small { font-weight: 400; font-size: 13px; color: var(--fg-2); margin-left: 6px; }
+.richiesta .campo input, .richiesta textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; font: 400 16px/1.5 var(--font-body); color: var(--fg-1); background: rgba(22, 29, 33, 0.45); border: 1px solid var(--border-2); border-radius: 6px; resize: vertical; }
+.richiesta ::placeholder { color: var(--fg-2); opacity: 0.8; }
+.richiesta :is(input, textarea, button, a):focus-visible, .scelte label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.coppia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; align-items: end; }
+.richiesta .scegli { margin: 6px 0 -12px; }
+.invii { display: flex; flex-wrap: wrap; gap: 12px; }
+.esito { margin-top: 28px; padding: 22px; border: 1px solid var(--border-2); border-radius: 6px; line-height: 1.6; }
+.esito textarea { margin: 14px 0; }
+.diretti { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-1); font-size: 15px; line-height: 1.7; color: var(--fg-2); }
+.richiesta p a { color: var(--fg-1); text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+.due-colonne { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 64px; }
+.due-colonne ul { margin: 16px 0 0; padding-left: 20px; } .due-colonne li { margin-bottom: 10px; }
+.due-colonne p { margin-top: 16px; } .due-colonne :is(p, li) { font-size: 16px; line-height: 1.65; color: var(--fg-2); }
+
+@media (max-width: 880px) {
+  html { scroll-padding-top: 124px; }
+  .pagina { gap: 64px; padding: 0 16px 64px; }
+  .nav { padding: 8px 0 0; }
+  .nav-inner { flex-wrap: wrap; gap: 0 12px; }
+  .nav-links { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 12px; }
+  .nav-link { font-size: 12px; padding: 14px 0 12px; }
+  .nav-link.active::after { margin-top: 4px; }
+  .nav-cta { padding: 12px 14px; font-size: 11px; letter-spacing: 0.03em; }
+  .testa-pagina { padding-top: 40px; margin-bottom: -32px; }
+  .lavori-elenco { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+  .lavori-elenco li { padding: 18px 0 24px; }
+  .due-colonne { grid-template-columns: 1fr; }
+  .invito { padding-top: 48px; }
+}
+@media (max-width: 360px) { .nav .brand img { height: 32px !important; } .nav-cta { padding: 11px 10px; } }

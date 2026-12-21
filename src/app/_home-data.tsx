@@ -5,18 +5,14 @@ export interface Machine {
   id: string;
   name: string;
   type: string;
+  /** A cosa serve, in parole semplici: visibile anche a scheda chiusa. */
+  uso: string;
   desc: string;
   specs: {
     [key: string]: string;
   };
   badge: string;
   materials: string[];
-}
-
-export interface StepItem {
-  number: string;
-  title: string;
-  description: string;
 }
 
 export interface NewsItem {
@@ -52,38 +48,41 @@ export interface NewsItem {
 export const MACHINES: Machine[] = [
   {
     id: "h2s",
-    name: "Bambulab H2S (combo)",
+    name: "Bambulab H2S + laser e rotante",
     type: "Stampa 3D FDM & Laser",
+    uso: "Stampa in 3D i pezzi grandi e i materiali tecnici. Con il modulo laser incide il legno, con il rotante anche oggetti cilindrici.",
     desc: "Ammiraglia industriale a grande formato dotata di camera attiva riscaldata fino a 65°C, calibrazione ad encoder visivo a circuito chiuso <50 μm, estrusore servo PMSM, 23 sensori intelligenti e modulo laser 10W opzionale con kit rotativo.",
     specs: {
       "Volume utile": "340 × 320 × 340 mm (Grande formato)",
-      "Camera riscaldata": "Attiva fino a 65°C (perfetta per PA-CF, ASA, PC, Nylon)",
+      "Camera riscaldata": "Attiva fino a 65°C (per materiali tecnici come ASA, ABS e PA6-GF)",
       "Velocità & Dinamiche": "Fino a 1000 mm/s (accel. 20.000 mm/s²)",
       "Calibrazioni & Sensorica": "Encoder visivo <50μm + Sensori Eddy Current per pressione ugello real-time",
       "Laser & Lavorazioni": "Modulo Diodo 10W + Kit incisione cilindrica + Air Assist attivo"
     },
     badge: "GRANDE FORMATO / IBRIDA",
-    materials: ["PLA", "PETG", "ASA", "ABS", "PA6-GF", "Legno"]
+    materials: ["PLA", "PETG", "ASA", "ABS", "TPU", "PA6-GF", "Legno (laser)"]
   },
   {
     id: "x2d",
     name: "Bambulab X2D (combo)",
     type: "Stampa 3D FDM Dual-Nozzle · CoreXY",
+    uso: "Stampa in 3D con due ugelli: supporti più facili da togliere e superfici più pulite, anche in più colori.",
     desc: "Stampante CoreXY chiusa a doppio ugello (sistema ibrido Direct Drive + Bowden) con camera attiva riscaldata fino a 65°C. Un secondo ugello dedicato ai materiali di supporto elimina lo spreco di spurgo tipico dei cambi colore e rende immediata la rimozione dei supporti, mantenendo velocità fino a 1000 mm/s e AI detection sull'intero percorso del filamento.",
     specs: {
       "Volume utile": "256 × 256 × 260 mm (mono-ugello) · 235,5 × 256 × 256 mm (doppio ugello)",
-      "Camera riscaldata": "Attiva fino a 65°C (ideale per ABS, ASA, PC, Nylon)",
+      "Camera riscaldata": "Attiva fino a 65°C (per materiali tecnici come ASA, ABS e PA6-GF)",
       "Velocità & Dinamiche": "Fino a 1000 mm/s (accel. 20.000 mm/s²)",
       "Doppio ugello": "Sistema dual-nozzle ibrido Direct Drive + Bowden, ugello fino a 300°C, cambio senza tool-swap (oltre 1.000.000 di cicli testati)",
       "Multicolore AMS": "Fino a 4× AMS 2 Pro + 8× AMS HT (24 slot, fino a 25 colori) con AI detection percorso filamento"
     },
     badge: "DOPPIO UGELLO / SUPPORTI",
-    materials: ["PLA", "PLA-CF", "PETG", "ASA", "ABS", "TPU"]
+    materials: ["PLA", "PETG", "ASA", "ABS", "TPU", "PA6-GF"]
   },
   {
     id: "xtool",
     name: "xTool M1 Ultra",
     type: "Laser, Lama & InkJet",
+    uso: "Taglia e incide con il laser, ritaglia vinile e pelle con la lama, stampa a colori su legno e carta.",
     desc: "Sistema multifunzione 4-in-1. Unisce un potente laser a diodo da 20W, taglio CNC a lama con teste intercambiabili (Fine-Point, Deep-Cut, Rotary), scrittura a penna e stampa Inkjet a colori (CMY) direttamente sui supporti piani. Utilizza il posizionamento ad alta precisione Pinpoint.",
     specs: {
       "Area utile lavoro": "Laser: 300 × 300 mm | Lama: ~295 × 295 mm | Inkjet: ~294 × 298 mm",
@@ -99,6 +98,7 @@ export const MACHINES: Machine[] = [
     id: "sculpfun",
     name: "Sculpfun S9",
     type: "Incisione & Taglio Laser",
+    uso: "Taglia e incide con il laser i pannelli lunghi, fino a 95 cm.",
     desc: "Incisore laser open-frame dotato di kit di estensione Y ufficiale per coprire superfici gigantesche (fino a 950 mm). Spot laser ultra-fine da 0.06 mm basato sulla tecnologia a fascio compresso LD+FAC per incisioni fotografiche nitidissime su grandi lastre.",
     specs: {
       "Area utile di lavoro": "410 × 950 mm (Area estesa Y per grandi formati ed insegne)",
@@ -114,6 +114,7 @@ export const MACHINES: Machine[] = [
     id: "metrox",
     name: "Revopoint MetroX",
     type: "Scansione 3D Metrologica",
+    uso: "Scansiona un oggetto reale e lo trasforma in un modello 3D: utile per rifare un ricambio.",
     desc: "Scanner 3D professionale ibrido portatile (508 g). Combina una sorgente a laser blu multilinea (per scansione di precisione su superfici scure o lucide senza spray) e luce strutturata full-field a 62 linee per scansioni markerless veloci. Supporta la scansione a colori a 360° via piatto rotante.",
     specs: {
       "Precisione & Accuratezza": "Precisione single-frame fino a 0,01 mm | Accuratezza volumetrica: 0,03 mm + 0,1 mm/m",
@@ -122,7 +123,7 @@ export const MACHINES: Machine[] = [
       "Distanza di lavoro": "Range ottimale tra 200 mm e 400 mm",
       "Texture & Colori": "Camera RGB HD da 2 MP per cattura colore a 360° (in modalità Auto Turntable)"
     },
-    badge: "METROLOGIA CERTIFICATA",
+    badge: "SCANNER 3D",
     materials: ["Scansione opaca", "Scansione lucida/nera", "Reverse Engineering"]
   }
 ];
@@ -435,28 +436,3 @@ export const LAB_CAPABILITIES = [
 ];
 
 // Flusso operativo step-by-step
-export const WORKFLOW_STEPS: StepItem[] = [
-  {
-    number: "01",
-    title: "Hai il file 3D?",
-    description: "Mandamelo (.stl, .3mf, .obj) a gsprint.prev@gmail.com. Quando il preventivatore online sarà pronto potrai caricarlo direttamente qui."
-  },
-  {
-    number: "02",
-    title: "Non hai il modello?",
-    description: "Cerca tra i progetti gratuiti delle community online (MakerWorld, Printables, Thingiverse) e mandami il link, oppure chiedimi un progetto CAD su misura."
-  },
-  {
-    number: "03",
-    title: "Ricevi il prezzo",
-    description: "Oggi il prezzo lo calcolo io, sul tempo di stampa e sul materiale. Il preventivatore online farà lo stesso calcolo da solo e te lo mostrerà subito."
-  },
-  {
-    number: "04",
-    title: "Conferma e stampa",
-    description: "Confermi il preventivo e il pezzo entra nella coda di stampa del laboratorio. Ritiro in zona o spedizione tracciata."
-  }
-];
-
-
-

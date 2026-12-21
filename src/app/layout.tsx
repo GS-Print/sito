@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     default: "GS Print — Stampa 3D e incisione laser su misura",
     template: "%s | GS Print",
   },
-  description: "Laboratorio di fabbricazione digitale a Santa Giustina in Colle (PD): stampa 3D FDM multicolore, taglio e incisione laser, progettazione CAD. Preventivatore online presto disponibile.",
+  description: "Laboratorio di fabbricazione digitale a Santa Giustina in Colle (PD): stampa 3D FDM multicolore, taglio e incisione laser, progettazione CAD. Chiedi un preventivo per email o su Instagram.",
   keywords: ["stampa 3d", "gs print", "preventivo 3d online", "slicing automatico", "bambu lab", "incisione laser", "padova", "makerworld"],
   authors: [{ name: "Gabriele — GS Print", url: "https://gs-print.github.io/sito/" }],
   robots: "index, follow",

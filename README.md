@@ -1,10 +1,20 @@
 # GS Print, sito provvisorio
 
 Il sito GS Print (dall'add-on `gs_print_web` 1.3.1) esportato in versione statica per `https://gs-print.github.io/sito/`.
-Il preventivatore resta visibile ma apre «Presto disponibile» (`src/components/PrestoDisponibile.tsx`).
+Tre pagine: `/` (home, cioè il portfolio, con le notizie), `/macchine/`, `/preventivatore/` (richiesta per email o DM Instagram e stato del preventivatore, non ancora attivo).
 La radice `gs-print.github.io/?t=N` è la pagina dei tag NFC: non toccarla.
 
 `npm install && npm run build` genera `out/`. Ogni push su `main` pubblica da solo (`.github/workflows/pubblica.yml`). In sviluppo: `npm run dev` → http://localhost:3010/sito/
+
+## Portfolio (`src/data/lavori.json`)
+
+SOLO lavori approvati da Gabriele, mai dati di clienti. Finché è vuoto la griglia con le foto non compare e restano le categorie di `lavori.ts`.
+
+```json
+[{ "titolo": "…", "lavorazione": "Taglio laser", "descrizione": "…", "foto": "nome.jpg", "descrizioneFoto": "…" }]
+```
+
+Foto in `public/lavori/`, senza dati EXIF (posizione compresa).
 
 ## Numeri della pagina (`public/dati.json`)
 
