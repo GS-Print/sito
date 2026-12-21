@@ -7,15 +7,15 @@ const INIZIO = 2018;
 const PAROLE = ["zero", "un", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci",
   "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove", "venti"];
 
-export function anniInLettere(oggi: Date): string {
-  const n = oggi.getFullYear() - INIZIO;
+export function anniInLettere(anno: number): string {
+  const n = anno - INIZIO;
   const p = PAROLE[n] ?? String(n);
   return p.charAt(0).toUpperCase() + p.slice(1);
 }
 
 export function AnniEsperienza() {
-  // Il valore scritto alla pubblicazione viene ricalcolato all'apertura della pagina.
-  const [anni, setAnni] = useState(() => anniInLettere(new Date()));
-  useEffect(() => setAnni(anniInLettere(new Date())), []);
-  return <span suppressHydrationWarning>{anni}</span>;
+  // Si parte dall'anno di pubblicazione (uguale nell'HTML già pronto), poi vale l'anno in cui si apre la pagina.
+  const [anno, setAnno] = useState(Number(process.env.ANNO_PUBBLICAZIONE));
+  useEffect(() => setAnno(new Date().getFullYear()), []);
+  return <>{anniInLettere(anno)}</>;
 }
