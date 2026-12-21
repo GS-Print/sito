@@ -8,10 +8,10 @@ La radice `gs-print.github.io/?t=N` è la pagina dei tag NFC: non toccarla.
 
 ## Portfolio (`src/data/lavori.json`)
 
-SOLO lavori approvati da Gabriele, mai dati di clienti. Finché è vuoto la griglia con le foto non compare e restano le categorie di `lavori.ts`.
+SOLO lavori approvati da Gabriele, mai dati di clienti. Finché è vuoto la griglia con le foto non compare e restano i tre problemi tipici di `lavori.ts`.
 
 ```json
-[{ "titolo": "…", "lavorazione": "Taglio laser", "descrizione": "…", "foto": "nome.jpg", "descrizioneFoto": "…" }]
+[{ "titolo": "…", "lavorazione": "Taglio laser", "descrizione": "…", "perche": "perché è fatto così", "foto": "nome.jpg", "descrizioneFoto": "…" }]
 ```
 
 Foto in `public/lavori/`, senza dati EXIF (posizione compresa).

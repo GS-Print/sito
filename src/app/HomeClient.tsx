@@ -37,7 +37,7 @@ export default function HomeClient() {
 
         <div className="hero-actions reveal-up d-4" style={{ marginBottom: "40px" }}>
           <Link className="btn-primary" href="/preventivatore/#richiesta" id="btn-hero-richiesta">Chiedi un preventivo <Icon.arrow /></Link>
-          <a className="btn-ghost" href="#lavori">Guarda cosa realizzo</a>
+          <a className="btn-ghost" href="#lavori">Guarda cosa faccio</a>
         </div>
 
         {/* 4-KPI spec strip — vertical rules, mono, putty (un solo cyan in hero = italic em) */}
@@ -92,9 +92,9 @@ export default function HomeClient() {
 
       <div className="app pagina" id="home-grid-layout">
         <Lavori num="01" />
-        <Notizie num="02" />
-        <ModelliOriginali num="03" />
-        <Studio num="04" />
+        <Studio num="02" />
+        <Notizie num="03" />
+        <ModelliOriginali num="04" />
         <section className="invito" data-sr>
           <h2 className="h2-display">Hai qualcosa in <em>mente</em>?</h2>
           <p>Raccontamelo: puoi scrivermi per email o su Instagram.</p>

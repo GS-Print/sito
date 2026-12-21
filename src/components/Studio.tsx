@@ -18,7 +18,7 @@ export function Studio({ num }: { num: string }) {
           Con il tempo e l'esperienza, il mio laboratorio è cresciuto di conseguenza: ho investito su nuove macchine, sempre più precise e performanti, e (come in ogni lab da maker che si rispetti) ho iniziato a lavorare anche il legno con macchine di taglio, incisione e stampa per legno e materiali simili.
         </p>
         <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "14px", lineHeight: 1.6 }}>
-          Ora sto preparando anche un preventivatore automatico, per rendere il servizio ancora più rapido. Negli anni ho perfezionato le mie capacità di progettazione, riuscendo ad ottimizzare al massimo ogni singolo pezzo, e ho imparato a fare setting di fino sui software slicer, con la promessa di non smettere mai di sperimentare oltre.
+          Negli anni ho perfezionato le mie capacità di progettazione, riuscendo ad ottimizzare al massimo ogni singolo pezzo, e ho imparato a fare setting di fino sui software slicer, con la promessa di non smettere mai di sperimentare oltre.
         </p>
       </div>
     </section>

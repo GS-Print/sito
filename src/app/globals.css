@@ -2888,6 +2888,7 @@ html { scroll-padding-top: 116px; }
 .lavori-elenco li { border-top: 1px solid var(--border-2); padding: 22px 0 34px; }
 .lavori-elenco h3, .lavori-foto h3, .due-colonne h3, .lavori-sotto { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.2; }
 .lavori-elenco p, .lavori-foto p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--fg-2); }
+.lavori-elenco .perche, .lavori-foto .perche { color: var(--fg-1); }
 .numerati li { counter-increment: passo; }
 .numerati h3::before { content: counter(passo) "."; margin-right: 10px; color: var(--fg-3); }
 .lavori-sotto { margin: 32px 0 20px; }

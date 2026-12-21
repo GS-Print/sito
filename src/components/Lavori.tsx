@@ -1,14 +1,14 @@
 import React from "react";
 import { LAB_CAPABILITIES } from "@/app/_home-data";
-import { COSA_REALIZZO, LAVORI } from "@/data/lavori";
+import { LAVORI, PROBLEMI } from "@/data/lavori";
 import { BASE } from "@/lib/base";
 import { SectionHead } from "./SectionHead";
 
 export function Lavori({ num }: { num: string }) {
   return (
     <section className="section" id="lavori">
-      <SectionHead num={num} label="Lavori" title={<>Cosa <em>realizzo</em>.</>}>
-        Oggetti unici o piccole serie, progettati e prodotti in laboratorio. Se quello che cerchi non è qui, chiedimelo.
+      <SectionHead num={num} label="Lavori" title={<>Ogni lavoro parte da un <em>problema</em>.</>}>
+        Pezzi unici o piccole serie, progettati e prodotti da me. Ecco perché di solito mi scrivono.
       </SectionHead>
 
       {LAVORI.length > 0 && (
@@ -19,15 +19,16 @@ export function Lavori({ num }: { num: string }) {
               <img src={`${BASE}/lavori/${l.foto}`} alt={l.descrizioneFoto} loading="lazy" />
               <h3>{l.titolo}</h3>
               <p>{l.descrizione}</p>
+              <p className="perche">{l.perche}</p>
               <span className="mono">{l.lavorazione}</span>
             </li>
           ))}
         </ul>
       )}
 
-      <ul className="lavori-elenco" data-sr-stagger="70">
-        {COSA_REALIZZO.map((c) => (
-          <li key={c.titolo} data-sr><h3>{c.titolo}</h3><p>{c.testo}</p></li>
+      <ul className="lavori-elenco problemi" data-sr-stagger="70">
+        {PROBLEMI.map((c) => (
+          <li key={c.titolo} data-sr><h3>{c.titolo}</h3><p>{c.testo}</p><p className="perche">{c.perche}</p></li>
         ))}
       </ul>
 

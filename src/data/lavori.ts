@@ -1,14 +1,24 @@
 import approvati from "./lavori.json";
 
 /** Lavori mostrati nel portfolio: SOLO quelli approvati da Gabriele, senza dati di clienti. Foto in public/lavori/. */
-export interface Lavoro { titolo: string; lavorazione: string; descrizione: string; foto: string; descrizioneFoto: string }
+export interface Lavoro { titolo: string; lavorazione: string; descrizione: string; perche: string; foto: string; descrizioneFoto: string }
 export const LAVORI = approvati as Lavoro[];
 
-export const COSA_REALIZZO = [
-  { titolo: "Regali e ricordi", testo: "Litofanie con le tue foto, box ricordi, album personalizzati, portachiavi." },
-  { titolo: "Cerimonie ed eventi", testo: "Targhette per bomboniere e segnaposto, in legno o stampati in 3D." },
-  { titolo: "Casa e tavola", testo: "Sottobicchieri incisi, vassoi, pannelli in legno, organizer su misura." },
-  { titolo: "Dolci e decorazioni", testo: "Cutter per pasta di zucchero, stampi per biscotti, stencil." },
-  { titolo: "Ricambi e parti tecniche", testo: "Pezzi rotti o introvabili, ingranaggi, supporti, chin mount per caschi, case per PC." },
-  { titolo: "Gioco e collezione", testo: "Box per carte, action figure, pezzi su misura." },
+/** Cosa faccio, raccontato dal problema di chi scrive. */
+export const PROBLEMI = [
+  {
+    titolo: "Si è rotto un pezzo e il ricambio non si trova",
+    testo: "Lo misuro o lo scansiono, lo ridisegno e lo rifaccio: ingranaggi, supporti, parti di caschi e di PC.",
+    perche: "Il materiale lo scelgo in base a dove lavorerà: ASA se sta al sole, PA6-GF se deve reggere uno sforzo.",
+  },
+  {
+    titolo: "Vuoi un regalo che parli di qualcuno",
+    testo: "Litofanie, box ricordi, targhette per bomboniere, sottobicchieri incisi, album e portachiavi.",
+    perche: "Parto da una foto, un nome o una data: è quello a renderlo diverso da un regalo comprato.",
+  },
+  {
+    titolo: "Hai un'idea e vuoi tenerla in mano",
+    testo: "Da uno schizzo arrivo al modello 3D e all'oggetto: organizer su misura, stampi per dolci, box per carte, decorazioni.",
+    perche: "Lo disegno pensando già a come verrà prodotto, così il risultato è più pulito e si spreca meno materiale.",
+  },
 ];
