@@ -235,7 +235,7 @@ export default function HomeClient() {
             <div className="section-mark"><span className="arr" /><span className="num">02</span><span>· Come funziona</span></div>
             <div className="head-left">
               <h2 className="h2-display">Quattro passaggi,<br/>zero <em>stress</em>.</h2>
-              <p className="h2-lede">Dal tuo file 3D all'oggetto tra le mani — spedito o pronto al ritiro. Presto il preventivo sarà automatico; intanto lo preparo io.</p>
+              <p className="h2-lede">Dal tuo file 3D all'oggetto tra le mani — spedito o pronto al ritiro. Oggi il preventivo lo preparo io, su richiesta. Il preventivatore online, che calcolerà il prezzo da solo, è in preparazione.</p>
             </div>
           </header>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "24px" }} data-sr-stagger="110">
@@ -568,7 +568,9 @@ export default function HomeClient() {
                     <rect x="3" y="5" width="18" height="14" rx="1.5" />
                     <path d="M3 7l9 6 9-6" />
                   </svg>
-                  <span className="mono" style={{ fontSize: "13px", color: "var(--fg-2)" }}>gsprint.prev@gmail.com</span>
+                  <span className="mono" style={{ fontSize: "13px", color: "var(--fg-2)" }}>
+                    <a href="mailto:gsprint.prev@gmail.com" style={{ color: "inherit" }}>gsprint.prev@gmail.com</a>
+                  </span>
                 </div>
                 <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "var(--fg-3)" }} aria-hidden="true">
@@ -650,7 +652,7 @@ export default function HomeClient() {
           </div>
           <div className="f-col">
             <h4>Contatti</h4>
-            <span className="f-line">gsprint.prev@gmail.com</span>
+            <a href="mailto:gsprint.prev@gmail.com">gsprint.prev@gmail.com</a>
             <span className="f-line">Santa Giustina in Colle (PD)</span>
             <a href="https://instagram.com/_gs_print_" target="_blank" rel="noopener noreferrer">@_gs_print_</a>
           </div>

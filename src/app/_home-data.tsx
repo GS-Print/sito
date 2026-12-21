@@ -63,7 +63,7 @@ export const MACHINES: Machine[] = [
       "Laser & Lavorazioni": "Modulo Diodo 10W + Kit incisione cilindrica + Air Assist attivo"
     },
     badge: "GRANDE FORMATO / IBRIDA",
-    materials: ["PA-CF", "ASA", "PC", "TPU", "Legno"]
+    materials: ["PLA", "PETG", "ASA", "ABS", "PA6-GF", "Legno"]
   },
   {
     id: "x2d",
@@ -78,13 +78,13 @@ export const MACHINES: Machine[] = [
       "Multicolore AMS": "Fino a 4× AMS 2 Pro + 8× AMS HT (24 slot, fino a 25 colori) con AI detection percorso filamento"
     },
     badge: "DOPPIO UGELLO / SUPPORTI",
-    materials: ["PETG", "ASA", "PC", "PA-CF", "TPU"]
+    materials: ["PLA", "PLA-CF", "PETG", "ASA", "ABS", "TPU"]
   },
   {
     id: "xtool",
     name: "xTool M1 Ultra",
     type: "Laser, Lama & InkJet",
-    desc: "Rivoluzionario sistema multifunzione 4-in-1. Unisce un potente laser a diodo da 20W, taglio CNC a lama con teste intercambiabili (Fine-Point, Deep-Cut, Rotary), scrittura a penna e stampa Inkjet a colori (CMY) direttamente sui supporti piani. Utilizza il posizionamento ad alta precisione Pinpoint.",
+    desc: "Sistema multifunzione 4-in-1. Unisce un potente laser a diodo da 20W, taglio CNC a lama con teste intercambiabili (Fine-Point, Deep-Cut, Rotary), scrittura a penna e stampa Inkjet a colori (CMY) direttamente sui supporti piani. Utilizza il posizionamento ad alta precisione Pinpoint.",
     specs: {
       "Area utile lavoro": "Laser: 300 × 300 mm | Lama: ~295 × 295 mm | Inkjet: ~294 × 298 mm",
       "Moduli utensile": "Laser Diodo 20W + Carrello lame CNC a sgancio rapido + Testina Inkjet a colori",
@@ -439,7 +439,7 @@ export const WORKFLOW_STEPS: StepItem[] = [
   {
     number: "01",
     title: "Hai il file 3D?",
-    description: "Potrai trascinare il tuo file (.stl, .3mf, .obj) direttamente nel preventivatore: il motore di slicing del lab (OrcaSlicer) ne analizzerà peso, supporti e geometrie. Per ora mandamelo via email o Instagram."
+    description: "Mandamelo (.stl, .3mf, .obj) a gsprint.prev@gmail.com. Quando il preventivatore online sarà pronto potrai caricarlo direttamente qui."
   },
   {
     number: "02",
@@ -448,8 +448,8 @@ export const WORKFLOW_STEPS: StepItem[] = [
   },
   {
     number: "03",
-    title: "Prezzo in tempo reale",
-    description: "Il sistema incrocerà i costi dei filamenti in magazzino e i tempi di stampa per mostrarti subito un prezzo trasparente, calcolato al grammo. Fino ad allora il preventivo lo preparo io."
+    title: "Ricevi il prezzo",
+    description: "Oggi il prezzo lo calcolo io, sul tempo di stampa e sul materiale. Il preventivatore online farà lo stesso calcolo da solo e te lo mostrerà subito."
   },
   {
     number: "04",

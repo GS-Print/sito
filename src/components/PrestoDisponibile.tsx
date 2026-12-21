@@ -21,7 +21,7 @@ export function PrestoDisponibile({ open, onClose }: { open: boolean; onClose: (
         <h2 id="soon-title">Presto <em>disponibile</em>.</h2>
         <p>Potrai caricare il tuo modello 3D (.stl, .3mf, .obj), vederlo nella pagina e scegliere materiale e colore tra quelli in laboratorio.</p>
         <p>Il sistema lo elaborerà come per una stampa vera e ti mostrerà il prezzo, calcolato sul tempo e sui grammi reali del pezzo.</p>
-        <p>Nel frattempo il preventivo te lo preparo io: scrivimi cosa ti serve.</p>
+        <p>Nel frattempo il preventivo te lo preparo io: scrivimi cosa ti serve a <strong>gsprint.prev@gmail.com</strong>.</p>
         <div className="soon-actions">
           <a className="btn-primary" href="#contatti" onClick={onClose}>Chiedi un preventivo</a>
           <button type="button" className="btn-ghost" onClick={onClose}>Chiudi</button>
