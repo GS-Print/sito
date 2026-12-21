@@ -4,11 +4,11 @@ Il sito GS Print (dall'add-on `gs_print_web` 1.3.1) esportato in versione static
 Il preventivatore resta visibile ma apre «Presto disponibile» (`src/components/PrestoDisponibile.tsx`).
 La radice `gs-print.github.io/?t=N` è la pagina dei tag NFC: non toccarla.
 
-`npm install && npm run build` genera `out/`. In sviluppo: `npm run dev` → http://localhost:3010/sito/
+`npm install && npm run build` genera `out/`. Ogni push su `main` pubblica da solo (`.github/workflows/pubblica.yml`). In sviluppo: `npm run dev` → http://localhost:3010/sito/
 
 ## Numeri della pagina (`public/dati.json`)
 
-`npm run dati` legge i numeri pubblici di MakerWorld (API pubblica di Bambu Lab: makerworld.com rifiuta gli script) e aggiorna il file; se qualcosa non torna il file resta com'era. `lavoriConsegnati` si imposta a mano. La pagina li legge all'apertura, senza ricompilare.
+`npm run dati` legge i numeri pubblici di MakerWorld (API pubblica di Bambu Lab: makerworld.com rifiuta gli script) e aggiorna il file; se qualcosa non torna il file resta com'era. `lavoriConsegnati` arriva dal gestionale (ordini pagati e da pagare), aggiornato dall'automazione sul Mac. La pagina li legge all'apertura, senza ricompilare.
 
 ## Notizie dal lab (`public/feed.json`, gestito da Muso)
 

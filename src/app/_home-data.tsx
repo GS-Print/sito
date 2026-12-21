@@ -11,7 +11,6 @@ export interface Machine {
   };
   badge: string;
   materials: string[];
-  status: "ACTIVE" | "IDLE";
 }
 
 export interface StepItem {
@@ -64,8 +63,7 @@ export const MACHINES: Machine[] = [
       "Laser & Lavorazioni": "Modulo Diodo 10W + Kit incisione cilindrica + Air Assist attivo"
     },
     badge: "GRANDE FORMATO / IBRIDA",
-    materials: ["PA-CF", "ASA", "PC", "TPU", "Legno"],
-    status: "ACTIVE"
+    materials: ["PA-CF", "ASA", "PC", "TPU", "Legno"]
   },
   {
     id: "x2d",
@@ -80,8 +78,7 @@ export const MACHINES: Machine[] = [
       "Multicolore AMS": "Fino a 4× AMS 2 Pro + 8× AMS HT (24 slot, fino a 25 colori) con AI detection percorso filamento"
     },
     badge: "DOPPIO UGELLO / SUPPORTI",
-    materials: ["PETG", "ASA", "PC", "PA-CF", "TPU"],
-    status: "ACTIVE"
+    materials: ["PETG", "ASA", "PC", "PA-CF", "TPU"]
   },
   {
     id: "xtool",
@@ -96,8 +93,7 @@ export const MACHINES: Machine[] = [
       "Decorazione 3D": "Stampa Inkjet CMY integrata per grafiche a colori direttamente su legno e carta"
     },
     badge: "MULTISTRUMENTO 4-IN-1",
-    materials: ["Legno", "Pelle", "Vinile", "Acrilico", "Cuoio"],
-    status: "IDLE"
+    materials: ["Legno", "Pelle", "Vinile", "Acrilico", "Cuoio"]
   },
   {
     id: "sculpfun",
@@ -112,8 +108,7 @@ export const MACHINES: Machine[] = [
       "Telaio & Cavi": "Profilo rigido in alluminio esteso con cinghie e cavi speciali per massima stabilità"
     },
     badge: "GRANDE FORMATO",
-    materials: ["Legno", "Acrilico", "Pelle", "Cartone"],
-    status: "IDLE"
+    materials: ["Legno", "Acrilico", "Pelle", "Cartone"]
   },
   {
     id: "metrox",
@@ -128,8 +123,7 @@ export const MACHINES: Machine[] = [
       "Texture & Colori": "Camera RGB HD da 2 MP per cattura colore a 360° (in modalità Auto Turntable)"
     },
     badge: "METROLOGIA CERTIFICATA",
-    materials: ["Scansione opaca", "Scansione lucida/nera", "Reverse Engineering"],
-    status: "ACTIVE"
+    materials: ["Scansione opaca", "Scansione lucida/nera", "Reverse Engineering"]
   }
 ];
 
@@ -445,22 +439,22 @@ export const WORKFLOW_STEPS: StepItem[] = [
   {
     number: "01",
     title: "Hai il file 3D?",
-    description: "Trascina il tuo file (.stl, .3mf, .obj) direttamente nel preventivatore. Il motore di slicing del lab (OrcaSlicer) analizza pesi, supporti e geometrie in background, all'istante."
+    description: "Potrai trascinare il tuo file (.stl, .3mf, .obj) direttamente nel preventivatore: il motore di slicing del lab (OrcaSlicer) ne analizzerà peso, supporti e geometrie. Per ora mandamelo via email o Instagram."
   },
   {
     number: "02",
     title: "Non hai il modello?",
-    description: "Cerca tra milioni di progetti gratuiti sulle community online (MakerWorld, Printables, Thingiverse) tramite l'hub integrato nel portale, oppure richiedi a Gabb un progetto CAD su misura."
+    description: "Cerca tra i progetti gratuiti delle community online (MakerWorld, Printables, Thingiverse) e mandami il link, oppure chiedimi un progetto CAD su misura."
   },
   {
     number: "03",
     title: "Prezzo in tempo reale",
-    description: "Senza attese: il sistema incrocia i costi vivi dei filamenti in magazzino e i tempi di slicing per mostrarti all'istante il prezzo trasparente calcolato al grammo."
+    description: "Il sistema incrocerà i costi dei filamenti in magazzino e i tempi di stampa per mostrarti subito un prezzo trasparente, calcolato al grammo. Fino ad allora il preventivo lo preparo io."
   },
   {
     number: "04",
     title: "Conferma e stampa",
-    description: "Confermi il preventivo con un'email già pronta e il pezzo entra nella coda reale delle stampanti del Lab, gestita dall'automazione IoT locale. Ritiro in zona o spedizione tracciata."
+    description: "Confermi il preventivo e il pezzo entra nella coda di stampa del laboratorio. Ritiro in zona o spedizione tracciata."
   }
 ];
 

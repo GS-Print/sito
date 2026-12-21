@@ -24,9 +24,10 @@ export function ScrollFX() {
     const reduced = prefersReducedMotion();
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-sr]"));
     let io: IntersectionObserver | null = null;
+    let mo: MutationObserver | null = null;
 
     if (reduced || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("sr-in"));
+      els.forEach((el) => el.setAttribute("data-sr-in", ""));
     } else {
       document.querySelectorAll<HTMLElement>("[data-sr-stagger]").forEach((box) => {
         const step = Number(box.dataset.srStagger) || 90;
@@ -41,7 +42,7 @@ export function ScrollFX() {
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) {
-              entry.target.classList.add("sr-in");
+              entry.target.setAttribute("data-sr-in", "");
               io?.unobserve(entry.target);
             }
           }
@@ -49,6 +50,15 @@ export function ScrollFX() {
         { rootMargin: "12000px 0px -8% 0px", threshold: 0.04 },
       );
       els.forEach((el) => io?.observe(el));
+      // Elementi aggiunti dopo l'apertura (le notizie di feed.json): vanno osservati anche loro.
+      mo = new MutationObserver((mutazioni) => {
+        for (const m of mutazioni) m.addedNodes.forEach((n) => {
+          if (!(n instanceof HTMLElement)) return;
+          if (n.matches("[data-sr]")) io?.observe(n);
+          n.querySelectorAll("[data-sr]").forEach((el) => io?.observe(el));
+        });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
     }
 
     // Parallax solo su schermi larghi: su mobile le scritture per-frame
@@ -79,6 +89,7 @@ export function ScrollFX() {
 
     return () => {
       io?.disconnect();
+      mo?.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };

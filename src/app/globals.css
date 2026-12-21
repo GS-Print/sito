@@ -2532,7 +2532,8 @@ h1, h2, h3, h4 {
 
 /* ── SCROLL FX — reveal legato allo scorrimento (IntersectionObserver) ──
    [data-sr] parte nascosto e transiziona in scena quando ScrollFX
-   aggiunge .sr-in. Varianti direzionali via valore dell'attributo.
+   aggiunge data-sr-in (attributo e non classe: React riscrive le classi
+   quando una scheda si apre, e l'elemento tornerebbe invisibile). Varianti direzionali via valore dell'attributo.
    --sr-delay è impostato dai contenitori [data-sr-stagger]. */
 [data-sr] {
   opacity: 0;
@@ -2547,7 +2548,7 @@ h1, h2, h3, h4 {
 [data-sr="left"]  { transform: translate3d(-38px, 0, 0); }
 [data-sr="right"] { transform: translate3d(38px, 0, 0); }
 [data-sr="scale"] { transform: translate3d(0, 18px, 0) scale(0.955); }
-[data-sr].sr-in {
+[data-sr][data-sr-in] {
   opacity: 1;
   /* none (≡ identity, la transizione interpola comunque): a reveal finito
      niente transform residua → niente stacking context/layer permanenti */
@@ -2555,7 +2556,7 @@ h1, h2, h3, h4 {
 }
 /* la linea del section-mark si estende al reveal dell'header */
 .section-head-v2 .arr { transition: width 900ms var(--ease-snap) 200ms; }
-[data-sr]:not(.sr-in) .section-mark .arr { width: 0; }
+[data-sr]:not([data-sr-in]) .section-mark .arr { width: 0; }
 @media (prefers-reduced-motion: reduce) {
   [data-sr] { opacity: 1; transform: none; transition: none; }
 }
@@ -2584,7 +2585,7 @@ h1, h2, h3, h4 {
 
 /* Rilascia i layer compositi una volta rivelato: tenerli vivi su decine
    di elementi causa pressione memoria/GPU (scatti su iOS). */
-[data-sr].sr-in { will-change: auto; }
+[data-sr][data-sr-in] { will-change: auto; }
 
 /* Underline "laser" sotto l'accento corsivo dei titoli, dopo il reveal */
 .section-head-v2 .h2-display em { position: relative; }
@@ -2600,7 +2601,7 @@ h1, h2, h3, h4 {
   transform-origin: left;
   transition: transform 800ms var(--ease-snap) 550ms;
 }
-[data-sr].sr-in .h2-display em::after { transform: scaleX(1); }
+[data-sr][data-sr-in] .h2-display em::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
   .section-head-v2 .h2-display em::after { transform: scaleX(1); transition: none; }
 }

@@ -114,9 +114,9 @@ export default function HomeClient() {
         <div className="reveal-up d-4" style={{ display: "flex", gap: "16px", flexWrap: "wrap", fontSize: "11px", color: "var(--fg-3)", fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "32px" }}>
           <span>✓ File pronto (.stl, .3mf, .obj)</span>
           <span>·</span>
-          <span>✓ Cerca online (hub integrato)</span>
+          <span>✓ Modello trovato online</span>
           <span>·</span>
-          <span>✓ Coda di stampa IoT attiva</span>
+          <span>✓ Progetto da zero</span>
         </div>
 
         {/* 4-KPI spec strip — vertical rules, mono, putty (un solo cyan in hero = italic em) */}
@@ -235,7 +235,7 @@ export default function HomeClient() {
             <div className="section-mark"><span className="arr" /><span className="num">02</span><span>· Come funziona</span></div>
             <div className="head-left">
               <h2 className="h2-display">Quattro passaggi,<br/>zero <em>stress</em>.</h2>
-              <p className="h2-lede">Dal tuo file 3D all'oggetto tra le mani — spedito o pronto al ritiro. Il sistema slicia, calcola e mette in coda automaticamente.</p>
+              <p className="h2-lede">Dal tuo file 3D all'oggetto tra le mani — spedito o pronto al ritiro. Presto il preventivo sarà automatico; intanto lo preparo io.</p>
             </div>
           </header>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "24px" }} data-sr-stagger="110">
@@ -280,14 +280,6 @@ export default function HomeClient() {
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
                     <span className="badge badge-success" style={{ textTransform: "uppercase", fontSize: "10px", letterSpacing: "0.06em", background: "rgba(109, 194, 138, 0.16)", color: "var(--status-ok)", padding: "4px 8px", borderRadius: "2px" }}>{mac.badge}</span>
-                    {mac.id !== "metrox" && (
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        {mac.status === "ACTIVE" && <span className="pulse-dot"></span>}
-                        <span className="mono" style={{ fontSize: "11px", color: mac.status === "ACTIVE" ? "var(--accent)" : "var(--fg-3)" }}>
-                          {mac.status === "ACTIVE" ? "PRINTING" : "IDLE"}
-                        </span>
-                      </div>
-                    )}
                   </div>
                   
                   <h3 style={{ fontSize: "24px", fontWeight: 400, fontFamily: "var(--font-display)", marginBottom: "4px" }}>{mac.name}</h3>
@@ -311,7 +303,7 @@ export default function HomeClient() {
                   {/* Specifiche tecniche con transizione */}
                   <div
                     style={{
-                      maxHeight: activeMachine === mac.id ? "320px" : "0px",
+                      maxHeight: activeMachine === mac.id ? "900px" : "0px",
                       overflow: "hidden",
                       transition: "all 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)",
                       opacity: activeMachine === mac.id ? 1 : 0,
@@ -419,7 +411,7 @@ export default function HomeClient() {
           <div data-sr="right">
             <div className="eyebrow" style={{ color: "var(--fg-3)", marginBottom: "14px" }}>— Open-source & sviluppo</div>
             <p style={{ color: "var(--fg-2)", marginBottom: "16px", fontSize: "15px", lineHeight: 1.6 }}>
-              Ogni file caricato nel preventivatore o progettato nello studio trae vantaggio da migliaia di ore di calibrazione sul campo. I modelli originali su MakerWorld hanno superato le {mwPrintsLabel} stampe riuscite — un feedback loop che usiamo per affinare tolleranze, sbalzi e spessori prima ancora di produrre i tuoi pezzi.
+              Ogni file che mi mandi o che progetto nello studio trae vantaggio da migliaia di ore di calibrazione sul campo. I modelli originali su MakerWorld hanno superato le {mwPrintsLabel} stampe riuscite — un feedback loop che usiamo per affinare tolleranze, sbalzi e spessori prima ancora di produrre i tuoi pezzi.
             </p>
             <p style={{ color: "var(--fg-2)", marginBottom: "28px", fontSize: "15px", lineHeight: 1.6 }}>
               Scegliere GS Print significa affidarsi a un designer attivo e riconosciuto in una community globale di fabbricazione digitale.
@@ -811,7 +803,6 @@ export default function HomeClient() {
 /* --- TIPI LAVORAZIONE DEL FORM CONTATTI --- */
 const CONTACT_JOB_TYPES = [
   { value: "fdm", label: "Stampa 3D FDM (filamento)" },
-  { value: "sla", label: "Stampa 3D resina (alta definizione)" },
   { value: "laser", label: "Taglio / incisione laser" },
   { value: "cad", label: "Progettazione CAD / modellazione 3D" },
   { value: "scan", label: "Scansione 3D / reverse engineering" },
