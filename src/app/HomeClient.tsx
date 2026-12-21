@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { ScrollFX, CountUp } from "@/components/ScrollFX";
 import { AnniEsperienza } from "@/components/AnniEsperienza";
 import { PrestoDisponibile } from "@/components/PrestoDisponibile";
+import { numero, useDati } from "@/lib/dati";
 import { loadFeed } from "@/lib/feed";
 import { MACHINES, NEWS, FEATURED_MODELS, MAKERWORLD_BADGES, LAB_CAPABILITIES, WORKFLOW_STEPS, type NewsItem } from "./_home-data";
 
@@ -19,12 +20,18 @@ import { MACHINES, NEWS, FEATURED_MODELS, MAKERWORLD_BADGES, LAB_CAPABILITIES, W
 
 
 export default function HomeClient() {
-  // Numeri MakerWorld fissi: il sito statico non può leggerli ogni giorno dall'API.
-  const mwPopolarita = "45.479";
-  const mwFollower = "1.415";
-  const mwPrintsLabel = "15.800";
-  const featuredModels = FEATURED_MODELS;
-  const makerworldBadges = MAKERWORLD_BADGES;
+  const dati = useDati();
+  const mw = dati.makerworld;
+  const mwPopolarita = numero(mw.popolarita);
+  const mwFollower = numero(mw.follower);
+  const mwPrintsLabel = numero(Math.floor(mw.stampe / 100) * 100);
+  const featuredModels = FEATURED_MODELS.map((m) => {
+    const v = mw.modelli[m.link.split("/").pop() as keyof typeof mw.modelli];
+    return v ? { ...m, stampeProgetto: numero(v.stampe), likes: numero(v.like) } : m;
+  });
+  const makerworldBadges = MAKERWORLD_BADGES.map((b) =>
+    b.name === "Creatore Popolare" ? { ...b, desc: `${mwFollower} follower sul profilo.` } : b,
+  );
   const [quoteOpen, setQuoteOpen] = useState(false);
   // Notizie: partono da quelle del sito, poi feed.json (gestito da Muso) le precede.
   const [news, setNews] = useState<NewsItem[]>(NEWS);
@@ -126,7 +133,7 @@ export default function HomeClient() {
           </div>
           <div className="hero-kpi">
             <span className="k">— Lavori consegnati</span>
-            <span className="v"><CountUp value={138} duration={1200} /></span>
+            <span className="v"><CountUp value={dati.lavoriConsegnati} duration={1200} /></span>
             <span className="footnote">dalla nascita dello studio</span>
           </div>
           <div className="hero-kpi">
