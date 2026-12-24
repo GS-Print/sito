@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { LogoMark } from "@/components/GSUI";
+import { BASE } from "@/lib/base";
 
 export function SiteFooter() {
   return (
@@ -16,14 +17,14 @@ export function SiteFooter() {
           <div className="f-col">
             <h4>Servizi</h4>
             <Link href="/preventivatore/#richiesta">Chiedi un preventivo</Link>
-            <Link href="/#lavori">Cosa faccio</Link>
+            <a href={`${BASE}/#lavori`}>Cosa faccio</a>
             <Link href="/macchine/">Le macchine</Link>
             <Link href="/preventivatore/#preventivatore-online">Preventivatore online</Link>
           </div>
           <div className="f-col">
             <h4>Studio</h4>
-            <Link href="/#chi-siamo">Chi siamo</Link>
-            <Link href="/#news">Notizie dal lab</Link>
+            <a href={`${BASE}/#studio`}>Chi sono</a>
+            <Link href="/notizie/">Notizie dal lab</Link>
             <a href="https://makerworld.com/it/@Gabb.99" target="_blank" rel="noopener noreferrer">MakerWorld · Gabb.99</a>
           </div>
           <div className="f-col">
