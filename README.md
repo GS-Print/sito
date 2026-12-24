@@ -1,7 +1,7 @@
 # GS Print, sito provvisorio
 
 Il sito GS Print (dall'add-on `gs_print_web` 1.3.1) esportato in versione statica per `https://gs-print.github.io/sito/`.
-Quattro pagine: `/` (home «viaggio del filo»: `public/index.html` + `public/home/`, generata da `monta_sito.py` nel progetto Blender, non modificarla a mano), `/macchine/`, `/notizie/`, `/preventivatore/` (richiesta per email o DM Instagram e stato del preventivatore, non ancora attivo).
+Quattro pagine: `/` (home «viaggio del filo»: `public/index.html` + `public/home/`, generata da `monta_sito.py` nel progetto Blender, non modificarla a mano), `/macchine/` (scaffale con le macchine: `public/macchine/`, generata da `monta_scaffale.py` nello stesso progetto), `/notizie/`, `/preventivatore/` (richiesta per email o DM Instagram e stato del preventivatore, non ancora attivo).
 La radice `gs-print.github.io/?t=N` è la pagina dei tag NFC: non toccarla.
 
 `npm install && npm run build` genera `out/`. Ogni push su `main` pubblica da solo (`.github/workflows/pubblica.yml`). In sviluppo: `npm run dev` → http://localhost:3010/sito/

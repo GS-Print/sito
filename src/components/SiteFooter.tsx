@@ -18,7 +18,7 @@ export function SiteFooter() {
             <h4>Servizi</h4>
             <Link href="/preventivatore/#richiesta">Chiedi un preventivo</Link>
             <a href={`${BASE}/#lavori`}>Cosa faccio</a>
-            <Link href="/macchine/">Le macchine</Link>
+            <a href={`${BASE}/macchine/`}>Le macchine</a>
             <Link href="/preventivatore/#preventivatore-online">Preventivatore online</Link>
           </div>
           <div className="f-col">
