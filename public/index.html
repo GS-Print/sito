@@ -375,6 +375,69 @@ class Component extends DCLogic {
 
 
 window.GSV={"quad":[[0.18946,0.37379],[0.81054,0.37379],[0.83653,0.61297],[0.16347,0.61297]]};
+// Lettore a fotogrammi: quando il telefono nega l'avvio dei video (Risparmio energetico, alcuni browser) il filmato si decodifica qui e si disegna su una tela.
+// Tela si comanda come un <video>: currentTime, play(), pause(), playbackRate, onseeked, onplaying. Un solo flusso H.264, fotogrammi a passo costante.
+window.Pellicola = (() => {
+  const si = 'VideoDecoder' in window && 'EncodedVideoChunk' in window;
+  const leggi = (b) => {
+    const d = new DataView(b), u = (o) => d.getUint32(o), nome = (o) => String.fromCharCode(d.getUint8(o + 4), d.getUint8(o + 5), d.getUint8(o + 6), d.getUint8(o + 7));
+    const trova = (da, a, v) => { for (let o = da; o + 8 <= a;) { let n = u(o), t = 8; if (n === 1) { n = Number(d.getBigUint64(o + 8)); t = 16; } if (n < 8) n = a - o; if (nome(o) === v[0]) return v.length > 1 ? trova(o + t, o + n, v.slice(1)) : [o + t, o + n]; o += n; } return null; };
+    const mdia = trova(0, b.byteLength, ['moov', 'trak', 'mdia']), T = (k) => trova(mdia[0], mdia[1], ['minf', 'stbl', k]), mh = trova(mdia[0], mdia[1], ['mdhd'])[0], scala = u(mh + (d.getUint8(mh) ? 20 : 12));
+    const e = T('stsd')[0] + 8, av = trova(e + 86, e + u(e), ['avcC']), z = T('stsz')[0], n = u(z + 8), passo = u(T('stts')[0] + 12), len = [], off = [], k = new Array(n).fill(false), pres = [], cts = [];
+    for (let i = 0; i < n; i++) len.push(u(z + 4) || u(z + 12 + 4 * i));
+    const co = T('stco') || T('co64'), lungo = !T('stco'), sc = T('stsc')[0], nc = u(co[0] + 4), ns = u(sc + 4); for (let c = 1, s = 0, i = 0; c <= nc; c++) { while (s + 1 < ns && u(sc + 8 + 12 * (s + 1)) <= c) s++; let o = lungo ? Number(d.getBigUint64(co[0] + 8 * c)) : u(co[0] + 4 + 4 * c); for (let j = u(sc + 12 + 12 * s); j > 0 && i < n; j--, i++) { off.push(o); o += len[i]; } }
+    const ss = T('stss'); if (ss) for (let i = 0; i < u(ss[0] + 4); i++) k[u(ss[0] + 8 + 4 * i) - 1] = true; else k.fill(true);
+    const ct = T('ctts'); if (ct) for (let i = 0; i < u(ct[0] + 4); i++) for (let j = u(ct[0] + 8 + 8 * i); j > 0; j--) cts.push(cts.length * passo + d.getInt32(ct[0] + 12 + 8 * i)); else for (let i = 0; i < n; i++) cts.push(i);
+    cts.map((t, i) => [t, i]).sort((x, y) => x[0] - y[0]).forEach(([, i], r) => { pres[i] = r; }); let q = 0; const da = k.map((v, i) => { if (v) q = i; return q; }), hex = (o) => d.getUint8(o).toString(16).padStart(2, '0');
+    return { b, n, len, off, k, pres, da, w: d.getUint16(e + 32), h: d.getUint16(e + 34), fps: scala / passo, B: !!ct, codec: 'avc1.' + hex(av[0] + 1) + hex(av[0] + 2) + hex(av[0] + 3), desc: new Uint8Array(b, av[0], av[1] - av[0]) };
+  };
+  class Tela {
+    constructor(video, classe) { this.c = document.createElement('canvas'); this.c.className = classe; this.c.setAttribute('aria-hidden', 'true'); this.style = this.c.style; this.x = this.c.getContext('2d'); this.loop = video.loop; this.playbackRate = 1; this.g = 0; this.t = 0; this.guasti = 0; video.after(this.c); }
+    async apri(b) {
+      this.chiudi(); const m = leggi(b), cfg = { codec: m.codec, description: m.desc, codedWidth: m.w, codedHeight: m.h }, r = await VideoDecoder.isConfigSupported(cfg); if (!r.supported) throw new Error('codec');
+      this.m = m; this.cfg = cfg; this.c.width = m.w; this.c.height = m.h; this.v = -1; this.w = 0; this.t = 0; this.va = this.att = false;
+    }
+    chiudi() { (this.q || []).forEach((r) => r[1].close()); this.q = []; const d = this.d; this.d = null; if (d && d.state !== 'closed') d.close(); }
+    nasce() {
+      const d = this.d = new VideoDecoder({ output: (f) => { if (d !== this.d || Math.floor(f.timestamp / 1e9) !== this.g) { f.close(); return; } this.q.push([Math.round((f.timestamp % 1e9) / 1000), f]); }, error: () => { if (d === this.d) { this.chiudi(); this.guasti++; } } });
+      d.configure(this.cfg);
+    }
+    salto(p) { if (!this.d || this.d.state === 'closed') { this.chiudi(); this.nasce(); } this.q.forEach((r) => r[1].close()); this.q = []; this.g++; const n = this.m.n, e = Math.floor(p / n); this.i = e * n + this.m.da[p - e * n]; this.v = p - 1; this.fl = false; this.pi = 0; this.t0 = performance.now(); }
+    nutri() {
+      if (!this.d || this.d.state === 'closed') { if (this.guasti > 6) return; this.salto(this.w); } const m = this.m; if (this.att && !this.va && performance.now() - this.t0 > 90) { this.pi = Math.min(24, (this.pi || 0) + 4); this.t0 = performance.now(); }
+      for (const a = this.w + (this.va || m.B ? 8 : 3) + (this.pi || 0); this.i <= a; this.i++) {
+        const k = this.i % m.n; if (!this.loop && this.i >= m.n) { if (!this.fl) { this.fl = true; this.d.flush().catch(() => {}); } break; }
+        this.d.decode(new EncodedVideoChunk({ type: m.k[k] ? 'key' : 'delta', timestamp: this.g * 1e9 + (this.i - k + m.pres[k]) * 1000, data: new Uint8Array(m.b, m.off[k], m.len[k]) }));
+      }
+    }
+    mostra() {
+      let r = null; while (this.q.length && this.q[0][0] <= this.w) { if (r) r[1].close(); r = this.q.shift(); } if (!r) return; if (!this.va && r[0] < this.w) { r[1].close(); return; }
+      this.x.drawImage(r[1], 0, 0, this.c.width, this.c.height); r[1].close(); this.v = r[0]; this.vista = true; this.guasti = 0; if (this.va && !this.su) { this.su = true; if (this.onplaying) this.onplaying(); }
+    }
+    passo() {
+      this.raf = 0; if (!this.c.isConnected) { this.va = false; this.chiudi(); return; } const o = performance.now(), dt = Math.min(0.1, (o - this.pt) / 1000), F = this.m.fps; this.pt = o;
+      if (this.va) { this.t += dt * this.playbackRate; let p = Math.floor(this.t * F + 1e-6); if (p > this.v + 3) { p = this.v + 3; this.t = p / F; } if (!this.loop) p = Math.min(p, this.m.n - 1); this.w = Math.max(p, this.w); }
+      this.nutri(); this.mostra(); if (this.att && this.v === this.w && this.vista) { this.att = false; if (this.onseeked) this.onseeked(); }
+      if (this.va || (this.att && this.guasti <= 6)) this.gira(); else { clearTimeout(this.tc); this.tc = setTimeout(() => { if (!this.va && !this.att) this.chiudi(); }, 5000); }
+    }
+    gira() { if (!this.raf) this.raf = requestAnimationFrame(() => this.passo()); }
+    get paused() { return !this.va; }
+    get currentTime() { return this.loop ? this.t % (this.m.n / this.m.fps) : this.t; }
+    set currentTime(t) {
+      const p = Math.max(0, Math.min(this.m.n - 1, Math.floor(t * this.m.fps + 1e-6))), v = this.v; this.t = t; this.w = p; this.att = true; this.pt = this.t0 = performance.now();
+      if (p !== v && !(this.d && this.d.state !== 'closed' && p > v && p - v < 9 && this.m.da[p] <= this.i)) this.salto(p); this.gira();
+    }
+    play() { if (!this.va) { this.va = true; this.att = false; this.su = false; this.pt = performance.now(); this.gira(); } return Promise.resolve(); }
+    pause() { if (!this.va) return; this.va = false; this.w = Math.max(this.v, 0); if (!this.loop) this.t = Math.max(this.t, this.w / this.m.fps); }
+  }
+  // un <video> gia nella pagina passa alla tela, e chi lo comandava non se ne accorge
+  const per = (v) => {
+    if (!si) return false; if (v._tela) return true; const t = v._tela = new Tela(v, 'tl'); t.style.cssText = v.style.cssText; let vuole = false; t.pronta = false;
+    v.play = () => { vuole = true; if (t.pronta) t.play(); return Promise.resolve(); }; v.pause = () => { vuole = false; if (t.pronta) t.pause(); }; t.onplaying = () => { if (v.onplaying) v.onplaying(); };
+    fetch(v.dataset.src).then((r) => r.arrayBuffer()).then((b) => t.apri(b)).then(() => { t.pronta = true; if (vuole) t.play(); }).catch(() => t.c.remove()); return true;
+  };
+  return { si, Tela, per };
+})();
 // Motore a tappe: lo scorrimento sceglie la scena, il film ci arriva da solo a velocita naturale e poi sta fermo finche si legge.
 // Scorrendo piano non si vedono piu i singoli fotogrammi. Sostituisce i metodi della pagina originale; lo inserisce monta_sito.py.
 (() => {
@@ -395,13 +458,20 @@ window.GSV={"quad":[[0.18946,0.37379],[0.81054,0.37379],[0.83653,0.61297],[0.163
     if (era && era[1]) this.porta(era[0], era[1], 'instant');
   };
   P.load = function () {
-    const v = this.vid, src = this.tall ? v.dataset.srcV : Math.min(screen.width, screen.height) >= 700 && Math.max(innerWidth, innerHeight * 16 / 9) * (devicePixelRatio || 1) > 2000 ? v.dataset.srcHd : v.dataset.src; if (this.src === src || (this.src && this.eraTall === this.tall)) return;
-    const prima = !this.src; this.src = src; this.eraTall = this.tall; this.ok = this.busy = this.moto = false; v.style.opacity = 0; v.muted = true; v.playsInline = true;
+    const v = this.vid0 = this.vid0 || this.vid, src = this.tall ? v.dataset.srcV : Math.min(screen.width, screen.height) >= 700 && Math.max(innerWidth, innerHeight * 16 / 9) * (devicePixelRatio || 1) > 2000 ? v.dataset.srcHd : v.dataset.src; if (this.src === src || (this.src && this.eraTall === this.tall)) return;
+    const prima = !this.src; this.src = src; this.eraTall = this.tall; if (this.moto) this.vid.pause(); this.ok = this.busy = this.moto = false; this.blob = null; v.style.opacity = 0; v.muted = true; v.playsInline = true;
     if (prima) {
-      v.addEventListener('loadeddata', () => { this.ok = true; this.cerca(this.f || 0); }); v.addEventListener('seeked', () => { this.busy = false; v.style.opacity = 1; });
-      window.addEventListener('touchstart', () => { this.nogo = false; if (this.ok && !this.moto && !this.sblocco) { this.sblocco = true; const p = v.play(); if (p) p.then(() => { if (!this.moto) v.pause(); }, () => { this.sblocco = false; }); } }, { passive: true });
+      v.addEventListener('loadeddata', () => { if (this.tela) return; this.ok = true; this.cerca(this.f || 0); }); v.addEventListener('seeked', () => { if (this.tela) return; this.busy = false; v.style.opacity = 1; });
+      window.addEventListener('touchstart', () => { this.nogo = false; if (this.ok && !this.tela && !this.moto && !this.sblocco) { this.sblocco = true; const p = v.play(); if (p) p.then(() => { if (!this.moto) v.pause(); }, () => { this.sblocco = false; }); } }, { passive: true });
     }
-    fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => { if (this.gone || this.src !== src) return; if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.src = this.url; v.load(); }).catch(() => { if (!this.gone && this.src === src) { v.src = src; v.load(); } });
+    fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => { if (this.gone || this.src !== src) return; this.blob = b; if (this.tela) { this.srotola(); return; } if (this.url) URL.revokeObjectURL(this.url); this.url = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.src = this.url; v.load();
+      const p = v.play(); if (p) p.then(() => { if (!this.moto) v.pause(); }, (e) => { if (e.name === 'NotAllowedError') this.pellicola(); }); setTimeout(() => { if (!this.ok && this.src === src && !document.hidden) this.pellicola(); }, 4000); }).catch(() => { if (!this.gone && this.src === src) { v.src = src; v.load(); } });
+  };
+  // il telefono non lascia partire i video: si passa alla tela di pellicola.js
+  P.pellicola = function () { const L = window.Pellicola, v = this.vid0; if (this.tela || !L || !L.si || !this.blob) return; this.tela = new L.Tela(v, 'film'); this.tela.style.cssText = 'position:absolute;inset:0;opacity:0'; this.srotola(); };
+  P.srotola = function () {
+    const t = this.tela, v = this.vid0, b = this.blob; v.pause(); this.ok = this.moto = false; t.onseeked = () => { this.busy = false; t.style.opacity = 1; v.style.opacity = 0; };
+    b.arrayBuffer().then((a) => t.apri(a)).then(() => { if (this.gone || this.blob !== b) return; this.vid = t; this.ok = true; this.nogo = false; this.cerca(this.f || 0); }, () => { t.c.remove(); this.tela = null; this.vid = v; this.ok = v.readyState > 1; window.Pellicola = null; });
   };
   P.cerca = function (f) { this.busy = true; this.bt = this.clock(); this.fv = Math.round(f); this.vid.currentTime = (this.fv + 0.5) / FPS; };
   // posizione della pagina -> tappa. Si cambia dopo un terzo di passo, in su come in giu
@@ -415,11 +485,11 @@ window.GSV={"quad":[[0.18946,0.37379],[0.81054,0.37379],[0.83653,0.61297],[0.163
     if (this.busy && now - this.bt > 1) this.busy = false;
     if (this.moto) this.f = lim(this.f, T[T.length - 1][1], v.currentTime * FPS - 0.5);
     let d = A - this.f; if (A !== this.meta) { this.meta = A; this.vel = lim(0.85, 3.2, Math.abs(d) / FPS / 1.7); this.fine = false; if (Math.abs(d) > 280) { this.f = Math.max(0, A - 24); d = A - this.f; this.vel = 0.85; if (this.moto) { v.pause(); this.moto = false; } if (this.ok) this.cerca(this.f); } }
-    if (this.fine) return; if (Math.abs(d) <= 0.6 || (d < 0 && d > -5 && this.moto)) { this.fine = true; if (this.moto) { v.pause(); this.moto = false; } else if (this.ok && this.fv !== A) this.cerca(A); return; }
+    if (this.fine) return; if (Math.abs(d) <= 0.6 || (d < 0 && d > -5 && this.moto)) { this.fine = true; if (this.moto) { v.pause(); this.moto = false; if (this.tela) this.cerca(A); } else if (this.ok && this.fv !== A) this.cerca(A); return; }
     const vel = Math.abs(d) < this.vel * FPS * 0.3 ? Math.max(0.6, this.vel * 0.6) : this.vel;
     if (d > 0 && this.ok && !this.nogo) {
-      if (this.busy) return; if (!this.moto) { if (Math.abs(v.currentTime * FPS - 0.5 - this.f) > 1.5) { this.cerca(this.f); return; } this.moto = true; this.tm = now; this.fm = this.f; v.playbackRate = vel; const p = v.play(); if (p) p.catch(() => { if (this.moto) { this.moto = false; this.nogo = true; } }); return; }
-      if (Math.abs(v.playbackRate - vel) > 0.05) v.playbackRate = vel; if (this.f > this.fm + 0.2) { this.fm = this.f; this.tm = now; } else if (now - this.tm > 0.7) { v.pause(); this.moto = false; this.nogo = true; } return;      // risparmio energetico: si va avanti un fotogramma alla volta
+      if (this.busy) return; if (!this.moto) { if (Math.abs(v.currentTime * FPS - 0.5 - this.f) > 1.5) { this.cerca(this.f); return; } this.moto = true; this.tm = now; this.fm = this.f; v.playbackRate = vel; const p = v.play(); if (p) p.catch(() => { if (this.moto) { this.moto = false; this.nogo = true; this.pellicola(); } }); return; }
+      if (Math.abs(v.playbackRate - vel) > 0.05) v.playbackRate = vel; if (this.f > this.fm + 0.2) { this.fm = this.f; this.tm = now; } else if (now - this.tm > 0.7) { v.pause(); this.moto = false; this.nogo = true; this.pellicola(); } return;      // risparmio energetico: si va avanti un fotogramma alla volta
     }
     if (this.moto) { v.pause(); this.moto = false; } this.f += Math.sign(d) * Math.min(Math.abs(d), dt * FPS * (d < 0 ? this.vel * 1.25 : vel)); if (this.ok && !this.busy && Math.round(this.f) !== this.fv) this.cerca(this.f);
   };
